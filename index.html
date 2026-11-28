@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111a20">
+  <meta name="description" content="A small browser diorama. Guide a ferry through the dark toward a single lighted shore.">
+  <title>Last Ferry</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141f26'/%3E%3Cpath d='M8 23h16l-3 4H11zM12 20v-6h7v6zM16 5v8' stroke='%23dda781' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+  <main id="experience">
+    <canvas id="view" tabindex="0" aria-label="A ferry approaches a lighthouse in fog. Steer with A and D, the arrow keys, or a horizontal drag. Move the pointer to pivot the camera in both directions. Q and E turn; W and S raise or lower the view. Scroll or use plus and minus to zoom. Zero resets zoom. Space pauses the scene. On touch screens, touch and move to pivot the camera in both directions; pinch with two fingers to zoom. Release to ease back to the original view."></canvas>
+    <p class="touch-hint" aria-hidden="true">Touch to look &middot; Pinch to zoom</p>
+    <div id="shutter" aria-hidden="true"></div>
+    <p id="failure" role="alert" hidden></p>
+    <noscript>Enable JavaScript to play Last Ferry.</noscript>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
