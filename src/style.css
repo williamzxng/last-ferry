@@ -1,0 +1,19 @@
+:root { color-scheme:dark; background:#10191e; }
+* { box-sizing:border-box; }
+html,body,main { margin:0; width:100%; height:100%; overflow:hidden; }
+html,body { overscroll-behavior:none; }
+body { height:100dvh; }
+main { position:relative; isolation:isolate; background:#10191e; }
+canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
+#shutter { position:absolute; inset:0; background:#0b1014; pointer-events:none; }
+#failure,noscript { position:absolute; inset:44% 12% auto; color:#e0c0aa; text-align:center; font:15px/1.5 system-ui,sans-serif; z-index:1; }
+.touch-hint { display:none; position:absolute; left:16px; right:16px;
+  bottom:max(22px,env(safe-area-inset-bottom)); margin:0; text-align:center;
+  color:#9aabae; font:11px/1.5 system-ui,sans-serif; letter-spacing:.04em;
+  pointer-events:none; animation:touch-hint 10s both; }
+@keyframes touch-hint { 0%,8% {opacity:0} 18%,70% {opacity:.75} 100% {opacity:0} }
+@media (pointer:coarse), (max-width:600px) { .touch-hint { display:block; } }
+@media (max-height:500px) and (orientation:landscape) {
+  .touch-hint { bottom:max(12px,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion:reduce) { .touch-hint { animation:none;opacity:.65; } }
