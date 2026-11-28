@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 158" fill="none">
+ <g stroke="#e3bea5" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="round">
+   <path d="M2 3v24h10 M42 27l6-24 6 24m-10-7h8 M93 5c-2-3-9-4-9 2 0 5 10 8 10 14 0 7-8 8-12 4 M124 3h13m-6.5 0v24"/>
+   <path d="M2 72V48h11M2 59h9 M43 48h11m-11 0v24h11m-11-13h9 M84 72V48h5c8 0 8 12 0 12h-5m5 0 7 12 M126 72V48h5c8 0 8 12 0 12h-5m5 0 7 12 M165 48l6.4 13 6.6-13m-6.6 13v11"/>
+ </g>
+ <path d="M248 37l-66 95" stroke="#c28469" stroke-width=".95"/>
+ <g fill="#9aa1a8" font-family="Consolas,monospace" font-size="9" letter-spacing="3.7">
+  <text x="1" y="134">A SMALL</text><text x="1" y="152">BROWSER DIORAMA</text>
+ </g>
+</svg>
