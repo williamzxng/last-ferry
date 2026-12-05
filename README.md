@@ -1,95 +1,18 @@
 # Last Ferry
 
-A small browser diorama: a Three.js night crossing with a 20-second loop. A small ferry travels slowly toward an orange-lit island terminal, then fades before arriving.
+[Open the live diorama](https://williamzxng.github.io/last-ferry/)
 
-[Open the live diorama](https://last-ferry-greywater-passage.william-zeng101.chatgpt.site).
+Steer a small ferry toward an orange-lit island terminal. The crossing loops every 20 seconds. Move the pointer to look around, scroll to zoom, and press Space to pause.
+
+## How it works
+
+Three.js draws the boat, pier, trees, and lighthouse as 3D geometry. The ferry samples the water beneath its hull to pitch and roll with the waves. A second camera renders the island upside down for the water reflection, which the surface shader breaks into ripples. Explore the water in `src/sea.js` and the crossing in `src/passage.js`.
 
 ## Run locally
 
-Use Node.js 22. From this folder:
-
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the printed address in a WebGL 2 browser. Run `npm run build` and `npm run preview` to serve the production build.
-
-## Set up on a Mac
-
-Install Node.js 22 and Git, then sign in to GitHub with the personal account that owns this private repository (`williamzxng`). Clone with GitHub Desktop, or use Terminal with GitHub authentication configured:
-
-```sh
-git clone https://github.com/williamzxng/last-ferry.git
-cd last-ferry
-npm ci
-npm run dev
-```
-
-Open the local address printed by Vite. If you use nvm, run `nvm install` and `nvm use` in the project folder to select the version in `.nvmrc`. The project requires no API keys or environment variables.
-
-Run `npm test` for the geometry checks and `npm run build` to produce the deployable static files in `dist/`. Dependencies and generated builds are intentionally excluded from Git; `npm ci` recreates dependencies from the lockfile on each machine.
-
-## Controls
-
-**A / D** or **Left / Right** steers. A horizontal mouse drag also steers. Moving the mouse gently pivots the camera in the inverted direction with quicker, smoothly damped acceleration and deceleration (about half a second to reach 90% of a new look direction); **Q / E** turns the view and **W / S** or **Up / Down** pivots it vertically; the horizontal arc is bounded to 15 degrees either side of the composition. The scene opens at its widest zoom (0.86×), with no initial zoom animation. **Scroll** or **+ / -** zooms smoothly, and **0** returns to that widest view. The camera and zoom remain usable while paused. **Space** pauses the scene. The scene has no title overlay. The published diorama is silent, with no sound toggle, autoplay or gesture-triggered audio. Reduced-motion preferences open the scene paused. On touch screens, touch and move one finger to pivot the camera just like inverted mouse hover; the boat continues its slow automatic course. Two fingers add pinch zoom. Touch tracking uses the same quick response as the mouse. Releasing the last finger switches to a gentler, continuous return to the neutral angle, keeping zoom. Finger transitions rebase without a jump, and cancellation clears all gestures.
-
-## Art direction
-
-The supplied concept sets the composition and palette: dark blue-gray masses, small copper light sources, crisp silhouettes and a large, quiet island. Two element-by-element refinement rounds addressed the boat, terminal, terrain, trees, water, lighting and background.
-
-The ferry is a working launch with a longer sheered hull, a flared bow, a raked transom and an open aft deck. Its slimmer wheelhouse has solid walls, larger recessed windows with narrower surrounding panels on all sides, a thin projecting roof, vents and an exhaust. Cleats, fenders, rails, mast, rigging and lantern are modeled too. Its face colours, subtle gradients and amber haze are procedural. Darker eaves and an authored vent shadow give the cabin roof depth without changing as the camera moves. A local shadow curve deepens the hull and cabin exterior while retaining the warm window highlights. The wheelhouse panels and window surrounds carry saturated copper-orange paint, while the hull and roof keep their deep blue-black shadows. No part of the concept painting is projected onto the boat or any other object, and the reference image is not included in the delivered application.
-
-The island has closed landforms with stepped shelves and broken ridgelines. Shore rocks have irregular footprints, shifted crowns and recessed clefts; selected faces carry hard orange light while their front planes remain deep blue-black. Trees combine bent trunks, branches and irregular solid needle clusters, with a reference-placed central pair and a grove of deliberately tapered branch profiles against a dark navy-blue sky. The central trees have individually shaped sweeping boughs and a mostly bare leaning crown. Closed, notched foliage volumes replace the former randomly sized rounded clusters. Thicker trunks and limbs support fuller, staggered packets with deliberate gaps. Root flares and trunk bases are placed on raycast terrain contacts, including the rear slopes; grounding extends the bare trunk without inflating the crown. Small pines, snags and scrub grow across the lighthouse headland. Staggered boughs, visible trunks and deliberate gaps keep the grove coherent while retaining three-dimensional depth. Small, irregular 3D shrubs grow around the central ridge and the foot of the right-hand grove. Root-anchored branch bending and slight needle-cluster movement use different phases for each tree, preserving their irregular silhouettes. The central pine has a stronger trunk and heavier branches. The right-hand grove continues beyond the widest opening frame with an additional layer of four staggered pines and low shrubs. A modeled extension to the rocky shelf supports their raycast-grounded roots, keeping the outer silhouettes attached to the island as the camera turns. Selected pines carry additional staggered lower boughs, with two smaller rooted coastal crowns filling the gap behind the flag. Their solid foliage overlaps naturally while retaining openings and the existing upper silhouettes. The ferry is smaller against an expanded island; the terminal is enlarged further at its existing floor level. The terminal has real walls, an empty waiting room, chairs, a gabled roof, canopy, an open hinged side door, dock steps and extruded lettering. A lower eye level and slightly larger launch bring the foreground and terminal closer to the concept composition. Far shorelines also have back slopes and submerged bases.
-
-## Rendering
-
-The water is an animated 3D surface. A reflected camera renders the actual scene every frame; restrained distortion and two scales of irregular surface noise turn that reflection into grouped horizontal pigment patches with chipped edges. The terminal produces broader splotches; smaller lamps use shorter grouped strokes. Angular noise chips and notches the patch boundaries, with sparse tears and detached flecks, while leaving the main pigment shapes connected. Authored glints extend the dock and boat lamps along the surface, using their actual world positions. The two dock lamps have stronger shadow-casting spotlights and longer broken reflections, with narrow golden highlights inside the orange light trails. The tide is 0.32 metres above the original datum; the reflected plane, boat buoyancy and wake all use that same water level. Three fading foam ribbons conform to the water and follow the stern through turns. All three begin losing opacity a short distance behind the stern and dissolve completely before the end of their geometry; the central churn fades with the outer banks. The near bank fans outward, with wavy banks, broken foam filling the space between them, a short central prop wash and warm light fading close behind the stern.
-
-The terminal combines shadow-casting lights with model-space shading. Its dark slate roof has a solid soffit, exposed rafter tails, a ridge cap and warm accents along its underside. Golden highlights concentrate across the upper waiting-room walls and fall back to orange toward their edges. The roof carries slightly enlarged orange illuminated channel letters with narrow golden highlights, solid dark returns, bevelled faces and a restrained amber glow. Warm highlights under the eaves and across the interior header add a little more contrast. A shorter wooden pier projects toward the camera and joins a longer solid terminal promenade with individual planks, load-bearing timbers, cross-braced piles with dark blue-gray shaded faces and warm edge highlights, mooring fittings and seven open-riser steps to the quay. The stair landing meets the extended promenade, while a raised copper-orange landing wall joins the recessed porch parapet, leaving open walking space in front. The landing wall is shifted right and back toward the porch, with a continuous angled connection to the adjoining parapet. Its orange face, lighter coping, tapered sides and short return echo the lit masonry beside the terminal in the concept. The porch has warm bounced fill under the eaves and a deliberate soft-edged pool from the waiting room, without the former bright diagonal contour. The steps have slightly lighter treads, warm nosings and restrained upward-facing bounce. A local blue-gray shadow floor preserves detail in the shaded piles, braces and stair supports rather than crushing them to black. Short projecting masonry piers, end caps, coping shadows and broad surface variation give the orange wall depth. The stair and promenade rails have dark blue-gray faces with narrow amber highlights along their upward-facing edges. The porch box is slightly larger and sits forward of the porch supports beside the waiting-room opening, clear of the parapet, with independent dark shading so the orange wall light does not wash out its silhouette. Three freestanding porch supports use charcoal front faces and restrained amber side light, keeping their silhouettes distinct from the lit plaster. The parapet has a continuous terracotta upper face, tapered sides, projecting coping and a short return, over a blue-gray tidal footing shared with the quay. The foundation beneath the terminal uses authored blue-gray shading and restrained warm bounce, with a darker, locally graded face beneath the house that retains blue-gray detail. The animated flag stands on a masonry base; its tapered pole has a finial, halyard and localized copper light on its lower section. The smaller hinged side door has a luminous orange leaf, warm recessed opening, illuminated reveal and threshold; its exterior stays lit when the camera pivots. Rock faces carry deliberate warm and cool paint. The six sampled palette swatches are #21272f, #313a46, #545965, #d8ab8e, #bd5e3c and #8f4636, with brighter orange reserved for direct light. Amber light and restrained blue-gray fog are integrated through 3D volumes, preserving depth as the camera moves. The terminal shell has lifted blue-gray shadows and brighter yellow-gold interior highlights; three uneven, low-density mist pockets behind its roof separate it from the cliff without bleaching the facade. Their centres, thickness and gaps vary in three dimensions and drift slowly, avoiding a horizontal fog ribbon. The fog pass samples the resolved scene depth and integrates only up to the visible surface, so intersections with cliffs, roofs and shoreline rocks have no clipped volume faces. The sky keeps its dark navy-blue gradient, with subtle, broad cloud veils and faint pigment variation drifting slowly across it. A diffuse blue-gray atmospheric layer gently lifts the gloom without adding bright cloud shapes. Low, uneven sea-smoke volumes occupy the gap between the foreground outcrops/terminal and the main cliffs. Narrow middle-distance banks sit just above sea level and dissolve upward through an uneven density falloff. The two left shoreline banks are slightly denser where the rocks meet the water, retaining their low height and depth-correct foreground occlusion. Depth integration retains the opaque terminal, pier and nearby rocks; the lighter left bank and deeper upper pockets preserve the hazy horizon without a detached floating cloud. Two low sea-mist volumes occupy the measured gap between the right rear cliff and foreground rocks, with density fading upward from the water. A much fainter separate veil behind the shed adds atmospheric separation without a floating cloud. The fog integrates only to the visible surface and drifts in world space. Authored contact shading deepens rock feet, crevices, eaves, sills and interior corners without a costly screen-space AO pass. The flag is an animated mesh. Thin, drifting mist volumes sit over distant water; broad cool surface variation and a gradual distance fade give the sea more depth.
-
-The enlarged lighthouse stands on a second modeled rear ridge at a local depth of 225 metres, behind the trees. Its masonry is deliberately much darker than the sky, with a bright lantern above. The tower is 10% taller than the previous pass, anchored to the same ridge, to give the lantern more presence in frame. The navy cap has slightly lifted slate detail, while its projecting rim and finial stand clearly against the sky and warm glazing. Its beam completes a full 360-degree revolution every 32 seconds and continues across the boat's 20-second loop. Its beam has a soft edge and an exponential fade with distance. Pausing also pauses the beam, wind and fog. The ferry samples water height beneath its bow, stern and sides, with gentle additional heave and slow roll and pitch to convey buoyancy. It travels at 0.52 m/s and starts eight metres farther offshore; the camera is pulled back with it to retain its size in frame.
-
-The scene renders at up to 2× desktop device pixel ratio and 3× on mobile, bounded to 4.2 and 3.0 million pixels respectively. Both use up to four multisamples per pixel when supported. Mobile reflection targets now reach 1024 by 1536 instead of 768 by 768, retaining fine water and silhouette detail. The former mobile 1.5×/two-sample cap was the source of undersampled fine edges on high-density screens. Restrained yellow cores and highlights brighten the lanterns, cabin glazing, waiting room and lighthouse while retaining orange surrounds; the boat and dock bulbs have softer highlights than the lighthouse. Local amber haze softens these sources while retaining sharp geometry; a gentle black-level curve deepens the hull, trees and unlit architecture. A compositor animation controls the fade; the crossing pauses in hidden tabs.
-
-## Sound
-
-Real CC0 recordings of wind in trees and water waves lead the soundscape. They are retained in the source project but are not fetched or played by the published scene. The application preserves their irregular natural movement, crossfades the loop boundaries, adjusts their levels and filters excess rumble and sharpness. Four long recordings overlap at different lengths, independent of the visual loop. A real marine diesel adds quiet irregular mechanical texture; close bow-water wash and subtle creaks place the launch in the water. The boat recordings sit to the left beneath the wind and waves, with gently eased speed-dependent pitch and level. Generated motor tones recede when the recorded engine arrives. Individual recording failures retain the remaining layers and a quiet fallback. Quiet generated water and wind bridge the loading time and remain available if recording playback fails.
-
-The generated diesel and electrical hums remain restrained, with the real boat engine providing most of the motor texture. The sustained musical bed is removed; waves and wind carry the atmosphere. Owl-like calls and insect chirrs are much quieter and less frequent, with the birds filtered into the distance. Subdued creaks, buoy bells and an occasional horn remain behind the weather. None of the audio restarts at the 20-second visual fade.
-
-Sound is disabled in the published scene. The audio module and recordings remain available in the source project, but the application does not create an audio context, load recordings or expose any sound control. The retained audio module includes a master fade, low-frequency filter and gentle compressor.
-
-Recording credits and license/source links are in [public/audio/CREDITS.md](public/audio/CREDITS.md). The coastal water recording is by transitking on Freesound, and the wind recording is by alppdcjr12 on Freesound, all CC0. The marine diesel is by AugustSandberg and the close bow-water recording is by Pfannkuchn, both also CC0. The remaining quiet details are generated by Last Ferry; no sounds or music from Kentucky Route Zero or Dredge are included. There are no third-party playback requests or new dependencies. The four bundled recordings total about 3.0 MB, retained as source assets and not loaded by the current scene.
-
-## Performance
-
-Assembled models share only bit-identical vertices, retaining every triangle, hard normal, colour and tree wind anchor. Fog and light-volume shader variants discard calculations unused by each fixed volume type. The sky renders after opaque geometry at far-plane depth, so covered cloud pixels can fail the depth test. World transforms are updated once for both scene views; fixed fog inverses and unchanged resize requests are cached. Pixel density, four-sample antialiasing, reflection resolution and update rate, fog sample count, lighting and animation remain unchanged.
-
-The scene's geometry buffers fell from 32,755,356 to 18,776,542 bytes (about 43%). GPU timings are device- and load-dependent: a paired 390 × 844 viewport test rendered at 1170 × 2532 on Intel UHD 750 measured a median 57.0 ms before and 53.2 ms after, using 180 measured frames after warm-up. This is a desktop GPU test at mobile resolution, not a physical-phone benchmark. Run `npm test` for lossless geometry regression checks.
-
-## Source map
-
-- `src/geometry.js`: exact vertex sharing without changing the rendered triangle stream.
-
-- `src/boat.js`: hull, cabin, glazing, rigging and lantern.
-- `src/island.js`: terrain, forest placement, rocks, terminal and lighthouse.
-- `src/trees.js`: authored pine profiles and closed foliage volumes.
-- `src/dock.js`: projecting timber pier, framing, stairs and dock lights.
-- `src/sea.js`: animated water and live reflections.
-- `src/wake.js`: continuous, water-conforming wake geometry.
-- `src/atmosphere.js`: sky, closed distant ridges and fog volumes.
-- `src/light-paint.js`: local surface shading and amber light volumes.
-- `src/staging.js`: opening composition calibrated to the 1672 × 748 concept frame.
-- `src/passage.js`: 0.52 m/s crossing, boat movement and camera arc.
-- `src/camera-motion.js`: critically damped camera motion and zoom limits.
-- `src/film.js`: multisampling and restrained glow.
-- `src/main.js`: input, pause and 20-second fade/restart; no audio activation.
-- `src/audio.js`: retained optional harbour ambience, currently not imported by the application.
-- `src/touch-controls.js`: one-finger camera, pinch zoom, rebasing and cancellation.
-
-The result is a stylized 3D adaptation, not a pixel-identical reconstruction of the painting. The hero composition is the target; camera movement reveals intentionally modeled depth.
-
-## A/B review workflow
-
-Every visual update should include a standalone image comparing the original concept with a screenshot of the updated game. Capture the hero composition at 2.8 seconds, a neutral camera and 1672 × 748 pixels. Pair it with the concept's top 1672 × 748 frame; label the panels and deliver the image in chat. Do not create a comparison website or archive playable builds for this purpose. The legacy comparison URL redirects to the game. See AGENTS.md for this persistent user preference.
+The live scene is silent. [Credits for the source audio recordings](public/audio/CREDITS.md).
