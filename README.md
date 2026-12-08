@@ -47,5 +47,3 @@ Open the URL printed by Vite. Run `npm test` for the [geometry regression tests]
 ## Gameplay preview
 
 https://github.com/user-attachments/assets/92a01419-2bc8-48d1-8de0-a299a7b4cbe6
-
-[Watch the original recording on X](https://x.com/willz4400/status/2120526495693292025).
